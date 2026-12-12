@@ -1,0 +1,12 @@
+# Security headers for every static response (pages, images, CSS).
+# The page CSP itself is a hash-based <meta> tag Astro writes at build
+# time (astro.config.mjs > security.csp); frame-ancestors only works as
+# a header, so it is set here.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000

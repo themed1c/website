@@ -12,4 +12,25 @@ export default defineConfig({
     imageService: 'compile',
   }),
   build: { format: 'directory' },
+  security: {
+    // Hash-based Content-Security-Policy, emitted as a <meta> tag on every
+    // page. Astro hashes its own inline scripts/styles at build time, so
+    // nothing inline runs unless Astro put it there. frame-ancestors can't
+    // be set from a <meta> tag; that lives in public/_headers.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        'font-src https://fonts.gstatic.com',
+        "connect-src 'self'",
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        'upgrade-insecure-requests',
+      ],
+      styleDirective: {
+        resources: ["'self'", 'https://fonts.googleapis.com'],
+      },
+    },
+  },
 });
