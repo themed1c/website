@@ -22,9 +22,6 @@ export default defineConfig({
 				id: "0dcd9c3cd9ba49da8757092e6d956e35",
 			}),
 			ASSETS: bindings.assets(),
-			// Set on the Worker (dashboard or `cf` secrets); values never live in git.
-			MELODY_SCRIPT_URL: bindings.secret(),
-			MELODY_SHARED_SECRET: bindings.secret(),
 		},
 	},
 });

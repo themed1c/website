@@ -404,83 +404,6 @@ a.product__title:hover {
   color: var(--faint);
 }
 
-/* --- Melody form --------------------------------------------------- */
-
-.melody-form {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-  max-width: 420px;
-}
-
-.melody-form input[type='email'] {
-  flex: 1;
-  min-width: 0;
-  padding: 13px 14px;
-  font-family: var(--font-meta);
-  font-size: 15px;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--field-border);
-  border-radius: 0;
-  outline: none;
-}
-
-.melody-form input[type='email']:focus {
-  border-color: var(--ink);
-}
-
-.melody-form__honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.melody-form button {
-  padding: 13px 20px;
-  font-family: var(--font-meta);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--surface);
-  background: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-
-.melody-form button:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-/* Pending state is NOT in the design - see DECISIONS.md. Deliberately
-   minimal so it reads as "in progress" without inventing a look. */
-.melody-form button[data-pending] {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.melody-confirmation {
-  margin: 18px 0 0;
-  font-family: var(--font-meta);
-  font-size: 15px;
-  color: var(--ink);
-}
-
-/* Error state, client-approved 2026-08-25: one quiet line under the
-   form in the existing meta style. No new colours. */
-.melody-error {
-  margin: 10px 0 0;
-  font-family: var(--font-meta);
-  font-size: 14px;
-  color: var(--muted);
-}
-
 /* --- Responsive ----------------------------------------------------
    Client-approved 2026-08-25: mobile must be fully built and look
    good on smartphones. Everything mobile-specific lives in this one
@@ -528,24 +451,6 @@ a.product__title:hover {
   .track__box,
   .track__meta {
     max-width: none;
-  }
-
-  .melody-form {
-    max-width: none;
-    flex-wrap: wrap;
-  }
-
-  /* 16px minimum stops iOS Safari from zooming the page when the
-     field gets focus. The min-width makes the button wrap onto its
-     own full-width row on very narrow phones instead of squeezing
-     the field. */
-  .melody-form input[type='email'] {
-    font-size: 16px;
-    min-width: 200px;
-  }
-
-  .melody-form button {
-    flex: 1;
   }
 
   /* Larger touch targets on the nav tabs. */

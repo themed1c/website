@@ -3,10 +3,10 @@ import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   // Canonical origin. og/canonical URLs derive from this via Astro.site;
-  // wrangler.jsonc routes must stay in step if it ever changes.
+  // cloudflare.config.ts domains must stay in step if it ever changes.
   site: 'https://themed1c.com',
-  // Static by default. Only /api/subscribe opts out via `prerender = false`,
-  // so every page is still prerendered HTML served from the edge.
+  // Fully static: every page is prerendered HTML served from the edge.
+  // There are no on-demand server routes.
   output: 'static',
   adapter: cloudflare({
     imageService: 'compile',

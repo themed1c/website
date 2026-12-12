@@ -1,3 +1,6 @@
+> **Retired 2026-12-12.** The site no longer has the melody form or the
+> `/api/subscribe` endpoint. Kept for reference only.
+
 # Melody list -> private Google Sheet
 
 Visitors submit an email. It lands in a Sheet only you can open.
