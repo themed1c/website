@@ -1,8 +1,8 @@
+import { env } from 'cloudflare:workers';
+
 export const prerender = false;
 
-export async function POST({ request, locals }) {
-  const env = locals?.runtime?.env ?? {};
-
+export async function POST({ request }) {
   // Reject cross-origin posts. Only our own pages should reach this.
   // Origin can be the literal string "null" (sandboxed iframes) or
   // garbage; anything unparsable counts as cross-origin, not a crash.

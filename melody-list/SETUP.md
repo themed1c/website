@@ -51,18 +51,12 @@ The endpoint is the Astro API route `src/pages/api/subscribe.js`, already
 deployed with the Worker. It reads both values from the Worker's encrypted
 secrets at runtime.
 
-From the repo root, with wrangler authenticated:
+Set them in the dashboard: **Worker `website` > Settings > Variables and
+Secrets**, type **Secret**, not plaintext. Both names are declared in
+`cloudflare.config.ts` with `bindings.secret()`; the values never live in
+git. Redeploys with `cf deploy` keep existing secrets.
 
-```
-npx wrangler secret put MELODY_SCRIPT_URL
-npx wrangler secret put MELODY_SHARED_SECRET
-```
-
-Each command prompts for the value (the `/exec` URL and the shared secret
-respectively). Or use the dashboard: **Worker > Settings > Variables and
-Secrets**, type **Secret**, not plaintext.
-
-`wrangler secret put` deploys a new Worker version **immediately**. When
+Saving a secret deploys a new Worker version **immediately**. When
 rotating the shared secret, update the Apps Script property first, then
 the Cloudflare secret, so the two sides never disagree while live.
 
