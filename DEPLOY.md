@@ -62,6 +62,11 @@ by the Worker. It reads secrets via `import { env } from
   (`astro.config.mjs` > `security.csp`). Any new external script, style,
   font or image host must be added there or the browser will block it.
   Avoid inline `style="..."` attributes; use a CSS class.
+  `https://static.cloudflareinsights.com` is allowed for the Cloudflare
+  Web Analytics beacon Cloudflare injects at the edge. Cloudflare's
+  JavaScript Detections (bot) inline script stays blocked: it needs a
+  per-request nonce in a CSP *header*, which a prerendered site with a
+  meta-tag CSP can't provide, and `'unsafe-inline'` would void the CSP.
 - `public/_headers`: `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`,
   `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS for all static
   responses.

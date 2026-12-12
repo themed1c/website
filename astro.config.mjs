@@ -31,6 +31,11 @@ export default defineConfig({
       styleDirective: {
         resources: ["'self'", 'https://fonts.googleapis.com'],
       },
+      // Cloudflare Web Analytics beacon, injected at the edge. Its data
+      // posts to this site's /cdn-cgi/rum, already covered by connect-src.
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
     },
   },
 });
