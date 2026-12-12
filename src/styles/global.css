@@ -200,6 +200,12 @@ img {
   gap: 48px;
 }
 
+/* Was an inline style attribute; a class keeps it CSP-safe. */
+.split--section {
+  margin-top: var(--rhythm-section);
+  align-items: start;
+}
+
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

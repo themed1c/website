@@ -2,6 +2,8 @@ import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
+const MAX_BODY_BYTES = 2048;
+
 export async function POST({ request }) {
   // Reject cross-origin posts. Only our own pages should reach this.
   // Origin can be the literal string "null" (sandboxed iframes) or
@@ -16,9 +18,16 @@ export async function POST({ request }) {
     if (originHost !== host) return json({ ok: false }, 403);
   }
 
+  // The real payload is one email address. Refuse a large declared length
+  // up front, and re-check the actual size for bodies sent without one.
+  const declared = Number(request.headers.get('Content-Length'));
+  if (declared > MAX_BODY_BYTES) return json({ ok: false }, 413);
+
   let body;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ ok: false }, 413);
+    body = JSON.parse(raw);
   } catch {
     return json({ ok: false }, 400);
   }
@@ -77,6 +86,10 @@ export function ALL() {
 function json(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
   });
 }
