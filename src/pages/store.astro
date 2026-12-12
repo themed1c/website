@@ -37,32 +37,4 @@ import { products } from '../data/site.js';
       ))
     }
   </div>
-
-  <h2 class="label label--section">Want my melodies? :)</h2>
-
-  <form class="melody-form" data-melody-form>
-    <input type="email" required placeholder="your@email.com" aria-label="Email address" />
-    <input
-      class="melody-form__honeypot"
-      type="text"
-      name="website"
-      tabindex="-1"
-      autocomplete="off"
-      aria-hidden="true"
-    />
-    <button type="submit">Submit</button>
-  </form>
-  <p
-    class="melody-confirmation"
-    data-melody-confirmation
-    role="status"
-    tabindex="-1"
-    hidden
-  >
-  </p>
 </Base>
-
-<script>
-  import { initMelodyForm } from '../scripts/melody-form.js';
-  initMelodyForm();
-</script>

@@ -15,6 +15,7 @@ Anything here that departs from `README.md` is recorded, not silently applied.
 | Mobile layout | **Approved and built out.** Client asked for a full smartphone pass. All of it stays in the one `@media (max-width:700px)` block at the bottom of `src/styles/global.css`: single-column collapse, 48/36px rhythm, full-width covers, wrapping melody form, 16px input font (stops iOS focus zoom), taller nav tap targets. | 2026-08-25 |
 | Artwork page copy | Confirmed as written ("hey", "*subject to change"). Closes README open question #5. | 2026-08-25 |
 | Melody list backend | **Live and verified.** Apps Script web app bound to the private "Website Emails for Mels" Sheet; Worker holds the URL + shared secret as encrypted secrets. The subscribe route checks the script's JSON verdict, not just HTTP status (Apps Script answers 200 even on refusal). | 2026-08-25 |
+| Melody form | **Removed** at the owner's request: the "Want my melodies?" section, its client script, styles and copy, and the `/api/subscribe` endpoint (so nothing can still post into the Sheet). `melody-list/` is kept for reference if it returns. Supersedes the two form rows above. | 2026-12-12 |
 
 ## Still open
 

@@ -1,7 +1,7 @@
 # themed1c
 
 Three-page site for themed1c - producer, Florida. Astro static build,
-deployed on Cloudflare Pages.
+deployed as a Cloudflare Worker (see DEPLOY.md).
 
 ```
 src/
@@ -9,10 +9,8 @@ src/
   layouts/Base.astro shared shell: fonts, nav, content column
   components/        Cover.astro (square image box)
   pages/             index / artwork / store
-  scripts/           melody-form.js (client handler)
   styles/global.css  design tokens + all styling
-functions/api/       subscribe.js - Cloudflare Pages Function
-melody-list/         Google Apps Script + setup for the email capture
+melody-list/         retired email-capture backend (Apps Script), kept for reference
 public/uploads/      images
 scripts/             fetch-covers.sh
 ```

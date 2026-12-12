@@ -98,11 +98,4 @@ export const products = [
   },
 ];
 
-/** Store page melody form copy (client-approved 2026-08-25). */
-export const melodyForm = {
-  sending: 'Sending...',
-  error: 'Something went wrong. Try again.',
-  thanks: 'thanks!',
-};
-
 export const footer = '© 2026';
